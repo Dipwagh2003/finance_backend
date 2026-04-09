@@ -44,7 +44,7 @@ public class UserService {
 		   return repo.findAll();
 	   }
 	   
-	   public User updateStatus(Long id) {
+	   public User updateStatus(String id) {
 		   User user = repo.findById(id)
 				   .orElseThrow(() -> new RuntimeException("User not found with id: "+id));
 		   

@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: finance-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: finance_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - finance-network
+
+  app:
+    build: .
+    container_name: finance-app
+    environment:
+      MONGODB_URI: mongodb://admin:password@mongodb:27017/finance_db
+      MONGODB_DATABASE: finance_db
+      PORT: 8080
+      SECURITY_USER: pscode
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - finance-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  finance-network:
+    driver: bridge
