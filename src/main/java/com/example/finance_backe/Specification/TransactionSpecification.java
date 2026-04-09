@@ -5,8 +5,6 @@ import java.time.LocalDate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 
-import com.example.finance_backe.model.Transaction;
-
 public class TransactionSpecification {
 
 
