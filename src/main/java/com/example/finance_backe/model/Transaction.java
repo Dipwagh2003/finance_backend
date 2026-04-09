@@ -2,33 +2,30 @@ package com.example.finance_backe.model;
 
 import java.time.LocalDate;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Entity
+@Document(collection = "transactions")
 public class Transaction {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-	
+	private String id;
+
 	private Double amount;
 	private String type;
 	private String category;
 	private LocalDate date;
 	private String note;
 	private String description;
-	
-	private Long userId;
-	
+
+	private String userId;
+
 	public Transaction() {
-		
+
 	}
-	
-	
-	public Transaction(Long id, Double amount, String type, String category, LocalDate date, String note, Long userId, String description) {
+
+
+	public Transaction(String id, Double amount, String type, String category, LocalDate date, String note, String userId, String description) {
 		this.id=id;
 		this.amount=amount;
 		this.type=type;
@@ -36,16 +33,16 @@ public class Transaction {
 		this.date=date;
 		this.note=note;
 		this.description=description;
-		
+
 		this.userId=userId;
-	
+
 	}
-	
-	public Long getId() {
+
+	public String getId() {
 		return id;
 	}
-	
-	
+
+
 	public Double getAmount() {
 		return amount;
 
@@ -92,12 +89,12 @@ public class Transaction {
 		this.note=note;
 	}
 	
-	public Long getUserId() {
+	public String getUserId() {
 		return userId;
 	}
-	
-	
-	public void setUserId(Long userId) {
+
+
+	public void setUserId(String userId) {
 		this.userId=userId;
 	}
 

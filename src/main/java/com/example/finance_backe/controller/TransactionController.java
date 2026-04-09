@@ -48,7 +48,7 @@ public class TransactionController {
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<Transaction> update(
-            @PathVariable Long id,
+            @PathVariable String id,
             @Valid @RequestBody TransactionDTO dto   // ⭐ validation added
     ) {
         return ResponseEntity.ok(service.update(id, dto));
@@ -57,7 +57,7 @@ public class TransactionController {
     // ✅ FIX 4: Return response instead of void
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> delete(@PathVariable Long id) {
+    public ResponseEntity<String> delete(@PathVariable String id) {
         service.delete(id);
         return ResponseEntity.ok("Transaction deleted successfully");
     }

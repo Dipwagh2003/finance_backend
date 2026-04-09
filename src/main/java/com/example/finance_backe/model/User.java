@@ -1,52 +1,45 @@
 package com.example.finance_backe.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
-@Entity
+@Document(collection = "users")
 public class User {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-	
+	private String id;
+
 	private String name;
 	private String email;
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	private String password;
 	private boolean active = true;
-	
-	@Enumerated(EnumType.STRING)
+
 	private Role role;
-	
+
 	public User() {
-		
+
 	}
-	
-	
-	public User(Long id, String name, String email, String password, boolean active, Role role) {
-		
+
+
+	public User(String id, String name, String email, String password, boolean active, Role role) {
+
 		this.id=id;
 		this.name=name;
 		this.email=email;
 		this.password=password;
 		this.active=active;
 		this.role=role;
-		
+
 	}
-	
-	public Long getId() {
+
+	public String getId() {
 		return id;
-		
+
 	}
-	
-	public void setId(Long id) {
+
+	public void setId(String id) {
 		this.id=id;
 	}
 	

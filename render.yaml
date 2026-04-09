@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: finance-backend
+    env: docker
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: MONGODB_URI
+        scope: build,runtime
+        sync: false
+      - key: MONGODB_DATABASE
+        value: finance_db
+      - key: PORT
+        value: "8080"
+      - key: SECURITY_USER
+        value: "admin"
+      - key: SECURITY_PASSWORD
+        scope: build,runtime
+        sync: false
+    healthCheckPath: /v3/api-docs

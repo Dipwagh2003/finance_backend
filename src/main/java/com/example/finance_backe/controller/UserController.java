@@ -43,7 +43,7 @@ public class UserController {
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@PatchMapping("/{id}/status")
-	public User updateStatus(@PathVariable Long id) {
+	public User updateStatus(@PathVariable String id) {
 		return service.updateStatus(id);
 	}
 }

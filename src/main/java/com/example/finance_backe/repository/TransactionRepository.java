@@ -1,44 +1,27 @@
 package com.example.finance_backe.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 
 import com.example.finance_backe.model.Transaction;
 
-public interface TransactionRepository extends JpaRepository<Transaction, Long>, 
-JpaSpecificationExecutor<Transaction>{
+public interface TransactionRepository extends MongoRepository<Transaction, String>{
 
-	List<Transaction> findByUserId(Long userId);
-	
-	@Query("""
-		    SELECT MONTH(t.date), SUM(t.amount)
-		    FROM Transaction t
-		    WHERE t.type = :type
-		    GROUP BY MONTH(t.date)
-		    ORDER BY MONTH(t.date)
-		""")
-		List<Object[]> getMonthlySummary(@Param("type") String type);
-		
-		
-		@Query("""
-			    SELECT YEAR(t.date), SUM(t.amount)
-			    FROM Transaction t
-			    WHERE t.type = :type
-			    GROUP BY YEAR(t.date)
-			    ORDER BY YEAR(t.date)
-			""")
-			List<Object[]> getYearlySummary(@Param("type") String type);
-			
-			
-			@Query("""
-				    SELECT t.category, SUM(t.amount)
-				    FROM Transaction t
-				    GROUP BY t.category
-				""")
-				List<Object[]> getCategorySummary();
-		
+	List<Transaction> findByUserId(String userId);
+
+	@Query("{ 'type' : ?0 }")
+	List<Transaction> findByType(String type);
+
+	@Query(value = "{ 'type' : ?0 }", fields = "{ 'date' : 1, 'amount' : 1 }")
+	List<Transaction> findMonthlyDataByType(String type);
+
+	@Query(value = "{ 'type' : ?0, 'date' : { $gte: ?1, $lte: ?2 } }",
+		   fields = "{ 'date' : 1, 'amount' : 1 }")
+	List<Transaction> findByTypeAndDateBetween(String type, LocalDate startDate, LocalDate endDate);
+
+	@Query(value = "{ 'type' : ?0 }", fields = "{ 'category' : 1, 'amount' : 1 }")
+	List<Transaction> findCategorySummaryByType(String type);
 }
